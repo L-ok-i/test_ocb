@@ -4,15 +4,25 @@ REST API для бронирования столика в ресторане: �
 
 Стек: Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.0, SQLite.
 
+
+## Клонирование репозитория
+
+```bash
+git clone https://github.com/L-ok-i/test_ocb.git
+cd test_ocb
+```
+
+
 ## Запуск
 
 Нужен [uv](https://docs.astral.sh/uv/)
 
 ```bash
 uv sync
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --port 8000
 ```
 
+После запуска интерактивная документация API (Swagger UI) доступна по адресу: [127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
 ## Тесты
 
