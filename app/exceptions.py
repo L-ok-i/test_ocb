@@ -1,0 +1,2 @@
+class SlotBookedError(Exception):
+    pass
