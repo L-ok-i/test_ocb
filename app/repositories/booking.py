@@ -16,7 +16,7 @@ class BookingRepository:
             self._session.commit()
         except IntegrityError as exc:
             self._session.rollback()
-            if "uq_bookings_active_slot" in str(exc.orig):
+            if "unique" in str(exc.orig).lower():
                 raise SlotBookedError
             raise
         self._session.refresh(booking)

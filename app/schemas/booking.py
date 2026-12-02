@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-from datetime import date, time, timedelta
+from datetime import date, datetime, time, timedelta
+from app.config import TZ
 from app.models.booking import BookingStatus
 
 
@@ -21,7 +22,7 @@ class BookingCreate(BookingBase):
     @field_validator("booking_date")
     @classmethod
     def validate_booking_date(cls, value: date) -> date:
-        today = date.today()
+        today = datetime.now(TZ).date()
         if value < today:
             raise ValueError("Booking date cannot be in the past")
         if value > today + timedelta(days=MAX_BOOKING_DAYS):
