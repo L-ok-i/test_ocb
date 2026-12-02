@@ -1,6 +1,6 @@
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from datetime import date, time, timedelta
-from typing import Literal
+from app.models.booking import BookingStatus
 
 
 MIN_BOOKING_HOUR = 12
@@ -46,4 +46,4 @@ class BookingCreate(BookingBase):
 class BookingOut(BookingBase):
     model_config = ConfigDict(from_attributes=True)
     id: int
-    status: Literal["active", "cancelled"]
+    status: BookingStatus
